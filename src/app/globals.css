@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #FFF9F7;
+  --bg-subtle: #FFF0F4;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFDFC;
+  --ink: #29252A;
+  --ink-muted: #6B6670;
+  --ink-soft: #8B8492;
+  --primary: #D94B75;
+  --primary-hover: #BF3861;
+  --primary-soft: #FDEAF0;
+  --accent: #D94B75;
+  --accent-strong: #BE3862;
+  --accent-soft: #FDEAF0;
+  --secondary: #F5B8C8;
+  --secondary-strong: #B83A60;
+  --secondary-soft: #FFF1F5;
+  --gold: #F8D995;
+  --gold-ink: #7A5400;
+  --gold-soft: #FEF7E4;
+  --border: #EFE5E8;
+  --border-strong: #DFCFD4;
+  --danger: #D63C4D;
+  --warning: #B87914;
+  --success: #248252;
+  --shadow-card: 0 8px 24px -10px rgba(41, 37, 42, 0.08);
+  --shadow-card-hover: 0 16px 32px -12px rgba(41, 37, 42, 0.14), 0 4px 12px -4px rgba(217, 75, 117, 0.08);
+  --shadow-float: 0 20px 44px -14px rgba(217, 75, 117, 0.16);
+  --ease-bakery: cubic-bezier(0.22, 1, 0.36, 1);
+  --vt-x: 50vw;
+  --vt-y: 0px;
+  --vt-r: 150vmax;
+}
+
+.dark {
+  --bg: #18151B;
+  --bg-subtle: #201C24;
+  --surface: #252129;
+  --surface-elevated: #2F2A35;
+  --ink: #F9F5F7;
+  --ink-muted: #B8AFBC;
+  --ink-soft: #8F8696;
+  --primary: #F18DAA;
+  --primary-hover: #F5A3BC;
+  --primary-soft: rgba(241, 141, 170, 0.16);
+  --accent: #F18DAA;
+  --accent-strong: #F5A3BC;
+  --accent-soft: rgba(241, 141, 170, 0.16);
+  --secondary: #E49AB1;
+  --secondary-strong: #F5B8C8;
+  --secondary-soft: rgba(245, 184, 200, 0.14);
+  --gold: #F8D995;
+  --gold-ink: #FCE5B0;
+  --gold-soft: rgba(248, 217, 149, 0.16);
+  --border: #39313B;
+  --border-strong: #514656;
+  --danger: #F27C88;
+  --warning: #F5C36A;
+  --success: #63CF96;
+  --shadow-card: 0 12px 28px -12px rgba(0, 0, 0, 0.48);
+  --shadow-card-hover: 0 18px 36px -12px rgba(0, 0, 0, 0.62), 0 4px 14px -4px rgba(241, 141, 170, 0.10);
+  --shadow-float: 0 24px 52px -16px rgba(0, 0, 0, 0.68);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-soft: var(--ink-soft);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-strong: var(--secondary-strong);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-soft: var(--gold-soft);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --font-sans: var(--font-be-vietnam), var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-be-vietnam), var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition: background-color 360ms var(--ease-bakery), color 280ms var(--ease-bakery);
+}
+
+/* Modern crisp bakery heading utility (replaces legacy serif editorial class across all pages) */
+.font-editorial,
+.font-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible visible focus rings */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Dark mode food photography clarity balance */
+.dark .cake-photo {
+  filter: brightness(0.95) contrast(1.03);
+}
+
+/* View Transition API circular reveal for Light / Dark theme toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  clip-path: circle(0px at var(--vt-x) var(--vt-y));
+  animation: theme-reveal 520ms var(--ease-bakery) forwards;
+}
+
+@keyframes theme-reveal {
+  to {
+    clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y));
+  }
+}
+
+/* Gentle spring bounce for Add-to-Cart confirmation */
+@keyframes cart-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-cart-pop {
+  animation: cart-pop 340ms var(--ease-bakery);
+}
+
+/* Refined Product Card hover system (desktop mouse vs touch/mobile) */
+.cake-card {
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 300ms var(--ease-bakery),
+    box-shadow 300ms var(--ease-bakery),
+    border-color 300ms var(--ease-bakery);
+}
+
+.cake-card-img {
+  transform: scale(1);
+  transition:
+    transform 350ms var(--ease-bakery),
+    opacity 350ms var(--ease-bakery);
+}
+
+.cake-card-img-secondary {
+  opacity: 0;
+}
+
+.cake-card-hover-cta-wrap {
+  display: none;
+}
+
+.cake-card-mobile-detail {
+  display: inline-flex;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 640px) {
+  .cake-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--border-strong);
+  }
+
+  .cake-card:hover .cake-card-img {
+    transform: scale(1.05);
+  }
+
+  .cake-card:hover .cake-card-img-secondary {
+    opacity: 1;
+  }
+
+  .cake-card-hover-cta-wrap {
+    display: flex;
+  }
+
+  .cake-card-hover-cta {
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition:
+      opacity 280ms var(--ease-bakery),
+      transform 320ms var(--ease-bakery),
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .cake-card:hover .cake-card-hover-cta,
+  .cake-card-hover-cta:focus-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .cake-card-mobile-detail {
+    display: none;
+  }
+}
+
+/* Respect prefers-reduced-motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .cake-card:hover,
+  .cake-card:hover .cake-card-img,
+  .cake-card-hover-cta {
+    transform: none !important;
+  }
+  ::view-transition-new(root) {
+    animation: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* Clean print layout for Order Slip / PDF export */
+@media print {
+  header,
+  footer,
+  nav,
+  aside,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .print-slip {
+    display: block !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}
