@@ -69,7 +69,10 @@ async function deliverViaProvider(params: {
   }
 
   // Real SMTP transport (Mailpit, local dev-smtp-server, or production SMTP)
-  const host = process.env.SMTP_HOST || "127.0.0.1";
+  const host = process.env.SMTP_HOST || (process.env.VERCEL ? "" : "127.0.0.1");
+  if (!host) {
+    throw new Error("SMTP_HOST is not configured in production environment.");
+  }
   const port = Number(process.env.SMTP_PORT || 1025);
   const secure = process.env.SMTP_SECURE === "true";
   const user = process.env.SMTP_USER || "";
